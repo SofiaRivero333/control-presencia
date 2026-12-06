@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Organization of contract">
-      <change afterPath="$PROJECT_DIR$/frontend/pom.xml" afterDir="false" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add reports and guard coverage panel">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/contract/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/contract/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/core/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,6 +93,8 @@
     <MESSAGE value="Add attendance and worked time calculations" />
     <MESSAGE value="Detect gaps in guard coverage" />
     <MESSAGE value="Organization of contract" />
-    <option name="LAST_COMMIT_MESSAGE" value="Organization of contract" />
+    <MESSAGE value="Representation of the frontend" />
+    <MESSAGE value="Add reports and guard coverage panel" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add reports and guard coverage panel" />
   </component>
 </project>
