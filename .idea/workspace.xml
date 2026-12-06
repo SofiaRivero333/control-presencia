@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Develop of the time" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add scheduled work segments">
+      <change afterPath="$PROJECT_DIR$/core/src/main/java/software/ulpgc/presence/domain/WorkSchedule.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -74,6 +76,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Develop of the time" />
-    <option name="LAST_COMMIT_MESSAGE" value="Develop of the time" />
+    <MESSAGE value="Add scheduled work segments" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add scheduled work segments" />
   </component>
 </project>
