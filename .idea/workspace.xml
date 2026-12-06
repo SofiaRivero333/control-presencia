@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add scheduled work segments">
-      <change afterPath="$PROJECT_DIR$/core/src/main/java/software/ulpgc/presence/domain/WorkSchedule.java" afterDir="false" />
-    </list>
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add calendar exceptions" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,7 +37,9 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "develop",
-    "kotlin-language-version-configured": "true"
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": ""
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -77,6 +77,11 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Develop of the time" />
     <MESSAGE value="Add scheduled work segments" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add scheduled work segments" />
+    <MESSAGE value="Add work schedule types and validation" />
+    <MESSAGE value="Add person model" />
+    <MESSAGE value="Add dated schedule assignments" />
+    <MESSAGE value="Add clock-in and clock-out events" />
+    <MESSAGE value="Add calendar exceptions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add calendar exceptions" />
   </component>
 </project>
