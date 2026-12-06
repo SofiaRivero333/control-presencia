@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Detect gaps in guard coverage">
-      <change afterPath="$PROJECT_DIR$/contract/pom.xml" afterDir="false" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Organization of contract">
+      <change afterPath="$PROJECT_DIR$/frontend/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/contract/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/contract/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/core/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,6 +49,11 @@
     "node.js.selected.package.jshint": ""
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Sofia\Documents\PractIS2\control-presencia\frontend\src\main\java\resources\web" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -89,6 +96,7 @@
     <MESSAGE value="Add calendar exceptions" />
     <MESSAGE value="Add attendance and worked time calculations" />
     <MESSAGE value="Detect gaps in guard coverage" />
-    <option name="LAST_COMMIT_MESSAGE" value="Detect gaps in guard coverage" />
+    <MESSAGE value="Organization of contract" />
+    <option name="LAST_COMMIT_MESSAGE" value="Organization of contract" />
   </component>
 </project>
