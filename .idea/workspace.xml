@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add reports and guard coverage panel">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add schedule management panel" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -95,6 +93,7 @@
     <MESSAGE value="Organization of contract" />
     <MESSAGE value="Representation of the frontend" />
     <MESSAGE value="Add reports and guard coverage panel" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add reports and guard coverage panel" />
+    <MESSAGE value="Add schedule management panel" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add schedule management panel" />
   </component>
 </project>
