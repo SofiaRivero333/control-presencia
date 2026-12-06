@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add schedule management panel" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Connect panels in the Swing window">
+      <change afterPath="$PROJECT_DIR$/frontend/src/main/java/software/ulpgc/presence/frontend/AssigmentsPanel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/main/java/software/ulpgc/presence/frontend/ExceptionsPanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -94,6 +100,7 @@
     <MESSAGE value="Representation of the frontend" />
     <MESSAGE value="Add reports and guard coverage panel" />
     <MESSAGE value="Add schedule management panel" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add schedule management panel" />
+    <MESSAGE value="Connect panels in the Swing window" />
+    <option name="LAST_COMMIT_MESSAGE" value="Connect panels in the Swing window" />
   </component>
 </project>

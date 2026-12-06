@@ -10,9 +10,6 @@
         <module>core</module>
         <module>contract</module>
         <module>frontend</module>
-        <module>backend</module>
-        <module>contract</module>
-        <module>frontend</module>
     </modules>
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
