@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Define presence application ports">
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/Calendar.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PlanningService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PresenceService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PresenceValidation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PunchService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/ReportingService.java" afterDir="false" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add SQLite persistence">
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/BackendMain.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/DemoData.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -53,6 +49,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Sofia\Documents\PractIS2\control-presencia\backend\src\main\resources" />
       <recent name="C:\Users\Sofia\Documents\PractIS2\control-presencia\frontend\src\main\java\resources\web" />
     </key>
   </component>
@@ -107,6 +104,8 @@
     <MESSAGE value="Configure backend Maven module" />
     <MESSAGE value="Add backend errors and view models" />
     <MESSAGE value="Define presence application ports" />
-    <option name="LAST_COMMIT_MESSAGE" value="Define presence application ports" />
+    <MESSAGE value="Implement presence use cases" />
+    <MESSAGE value="Add SQLite persistence" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add SQLite persistence" />
   </component>
 </project>
