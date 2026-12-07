@@ -4,10 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Add HTTP client for presence API">
-      <change afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+    <list default="true" id="d1da0ed6-3cfb-49b2-8c87-a5ee8fa265e0" name="Changes" comment="Define presence application ports">
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/Calendar.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PlanningService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PresenceService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PresenceValidation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/PunchService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/software/ulpgc/presence/application/service/ReportingService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,6 +104,9 @@
     <MESSAGE value="Add schedule management panel" />
     <MESSAGE value="Connect panels in the Swing window" />
     <MESSAGE value="Add HTTP client for presence API" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add HTTP client for presence API" />
+    <MESSAGE value="Configure backend Maven module" />
+    <MESSAGE value="Add backend errors and view models" />
+    <MESSAGE value="Define presence application ports" />
+    <option name="LAST_COMMIT_MESSAGE" value="Define presence application ports" />
   </component>
 </project>
