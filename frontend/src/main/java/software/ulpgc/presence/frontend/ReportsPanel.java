@@ -4,12 +4,14 @@ import software.ulpgc.presence.contract.Api;
 
 import javax.swing.*;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 final class ReportsPanel extends JPanel {
@@ -20,11 +22,15 @@ final class ReportsPanel extends JPanel {
     private final JTextField until = new JTextField(10);
     private final JCheckBox incidents = new JCheckBox("Solo incidencias");
     private final JButton attendance = new JButton("Consultar");
+    private final JButton chartButton = new JButton("Ver gráfica");
     private final JButton coverage = new JButton("Ver huecos de guardia");
     private final JButton audit = new JButton("Historial de cambios");
     private final JLabel title = new JLabel("Fichajes");
     private final JLabel message = new JLabel(" ");
     private final JTable table = Ui.table();
+    private final AttendanceChartPanel chart = new AttendanceChartPanel();
+    private final CardLayout resultLayout = new CardLayout();
+    private final JPanel results = new JPanel(resultLayout);
     private boolean loadingPeople;
 
     ReportsPanel(PresenceClient client, ZoneId zone, LocalDate today) {
@@ -46,14 +52,17 @@ final class ReportsPanel extends JPanel {
         JPanel top = new JPanel(new GridLayout(0, 1, 0, 2));
         top.add(Ui.row(Ui.heading("Consultas")));
         top.add(Ui.row(label("Persona", people), people, label("Desde", from), from, label("Hasta", until), until));
-        top.add(Ui.row(incidents, attendance, coverage, audit));
+        top.add(Ui.row(incidents, attendance, chartButton, coverage, audit));
         top.add(Ui.row(title));
         add(top, BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        results.add(new JScrollPane(table), "table");
+        results.add(chart, "chart");
+        add(results, BorderLayout.CENTER);
         add(message, BorderLayout.SOUTH);
 
-        attendance.addActionListener(event -> report(false));
-        coverage.addActionListener(event -> report(true));
+        attendance.addActionListener(event -> report(Report.ATTENDANCE));
+        chartButton.addActionListener(event -> report(Report.CHART));
+        coverage.addActionListener(event -> report(Report.COVERAGE));
         audit.addActionListener(event -> show(this::auditReport));
     }
 
@@ -64,21 +73,36 @@ final class ReportsPanel extends JPanel {
                 error -> Ui.message(message, error, true), () -> loadingPeople = false);
     }
 
-    private void report(boolean gaps) {
+    private void report(Report report) {
         try {
             LocalDate start = Ui.readDate(from);
             LocalDate end = Ui.readDate(until);
             if (end.isBefore(start)) throw new IllegalArgumentException("La fecha final debe ser posterior o igual a la inicial.");
-            if (gaps) {
-                show(() -> coverageReport(start, end));
-            } else {
-                long personId = Ui.selectedId(people);
-                boolean only = incidents.isSelected();
-                show(() -> attendanceReport(start, end, personId, only));
+            switch (report) {
+                case ATTENDANCE -> {
+                    long personId = Ui.selectedId(people);
+                    boolean only = incidents.isSelected();
+                    show(() -> attendanceReport(start, end, personId, only));
+                }
+                case CHART -> chartReport(start, end);
+                case COVERAGE -> show(() -> coverageReport(start, end));
             }
         } catch (IllegalArgumentException error) {
             Ui.message(message, error.getMessage(), true);
         }
+    }
+
+    private void chartReport(LocalDate start, LocalDate end) {
+        Ui.Choice person = (Ui.Choice) people.getSelectedItem();
+        long personId = person == null ? 0 : person.id();
+        String heading = personId == 0 ? "Comparación de horas" : "Horas de " + person.label();
+        load(() -> client.daily(start, end, personId), days -> {
+            title.setText(heading + " · " + Ui.date(start.toString()) + " – " + Ui.date(end.toString()));
+            if (personId == 0) chart.showPeople(days);
+            else chart.showDays(days);
+            resultLayout.show(results, "chart");
+            Ui.message(message, days.isEmpty() ? "No hay datos para estas fechas." : "", false);
+        });
     }
 
     private Result attendanceReport(LocalDate from, LocalDate until, long personId, boolean only) throws Exception {
@@ -117,17 +141,23 @@ final class ReportsPanel extends JPanel {
     }
 
     private void show(Callable<Result> query) {
-        setButtons(false);
-        Ui.message(message, "Consultando…", false);
-        Ui.run(query, result -> {
+        load(query, result -> {
             title.setText(result.title());
             Ui.rows(table, result.columns(), result.rows());
+            resultLayout.show(results, "table");
             Ui.message(message, result.rows().isEmpty() ? result.empty() : "", false);
-        }, error -> Ui.message(message, error, true), () -> setButtons(true));
+        });
+    }
+
+    private <T> void load(Callable<T> query, Consumer<T> display) {
+        setButtons(false);
+        Ui.message(message, "Consultando…", false);
+        Ui.run(query, display, error -> Ui.message(message, error, true), () -> setButtons(true));
     }
 
     private void setButtons(boolean enabled) {
         attendance.setEnabled(enabled);
+        chartButton.setEnabled(enabled);
         coverage.setEnabled(enabled);
         audit.setEnabled(enabled);
     }
@@ -163,6 +193,8 @@ final class ReportsPanel extends JPanel {
             default -> action;
         };
     }
+
+    private enum Report { ATTENDANCE, CHART, COVERAGE }
 
     private record Result(String title, String[] columns, List<Object[]> rows, String empty) {}
 }
