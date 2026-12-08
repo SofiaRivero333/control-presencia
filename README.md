@@ -1,6 +1,6 @@
 # Control de presencia
 
-Proyecto de Ingeniería del Software II de Sofía Rivero. La aplicación permite registrar entradas y salidas, asignar horarios y consultar la asistencia por persona y periodo. También compara las horas previstas y trabajadas y detecta huecos en la cobertura de guardias.
+Proyecto de Ingeniería del Software II. La aplicación permite registrar entradas y salidas, asignar horarios y consultar la asistencia por persona y periodo. También compara las horas previstas y trabajadas y detecta huecos en la cobertura de guardias.
 
 ## Requisitos
 
