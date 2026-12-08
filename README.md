@@ -1,6 +1,6 @@
 # Control de presencia
 
-Proyecto de Ingeniería del Software II. La aplicación permite registrar entradas y salidas, asignar horarios y consultar la asistencia por persona y periodo. También compara las horas previstas y trabajadas y detecta huecos en la cobertura de guardias.
+Proyecto de Ingeniería del Software II de Sofía Rivero. La aplicación permite registrar entradas y salidas, asignar horarios y consultar la asistencia por persona y periodo. También compara las horas previstas y trabajadas y detecta huecos en la cobertura de guardias.
 
 ## Requisitos
 
@@ -30,7 +30,17 @@ También se puede compilar y ejecutar las pruebas desde la raíz con `mvn clean 
 
 Con el arranque normal, el backend carga personas ficticias, horarios y fichajes de ejemplo si la base de datos aún está vacía de personas. Para empezar con una base nueva vacía, configura el argumento `--no-demo` en la ejecución de `BackendMain`.
 
+### Prueba rápida con los datos de ejemplo
+
+Arranca la aplicación con una base de datos nueva y deja que se carguen los datos de ejemplo. En **Consultas**, pon el día anterior al primer arranque en los campos **Desde** y **Hasta**.
+
+1. Selecciona **Mario Vega** y pulsa **Consultar**. Su horario de restaurante prevé 8 h repartidas en dos tramos. La consulta muestra 7 h 48 min trabajadas y una incidencia de 12 min de retraso en el primer tramo.
+2. Selecciona **Todas** y pulsa **Ver gráfica** para comparar las horas de cada persona en esa fecha.
+3. Pulsa **Ver huecos de guardia**. El puesto de Urgencias presenta un hueco de 18 min, de 06:00 a 06:18.
+
 ## Arquitectura
+
+### Arquitectura del sistema
 
 ```mermaid
 flowchart LR
@@ -47,6 +57,8 @@ flowchart LR
 | `contract` | `Api` define las estructuras de los mensajes JSON que usan el cliente y el servidor. |
 | `backend` | Ejecuta los casos de uso y conecta los adaptadores HTTP y SQLite. |
 | `core` | Contiene el modelo de horarios y las reglas de asistencia y cobertura. |
+
+### Arquitectura interna del backend
 
 En el backend, el adaptador de entrada `PresenceHttp` recibe la petición e invoca el puerto `PresenceUseCases`. Su implementación, `PresenceService`, delega la planificación, los fichajes y las consultas en `PlanningService`, `PunchService` y `ReportingService`. Los servicios usan el puerto de salida `PresenceStore`, implementado por `SqlitePresenceStore`. Las reglas de cálculo están en `AttendanceRules` y `CoverageRules`, dentro del dominio. `BackendMain` conecta estas piezas al arrancar.
 
